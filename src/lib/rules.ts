@@ -109,3 +109,50 @@ export function nivelAprovacao(valor: number): "diretor" | "gerente" | "socios" 
   if (valor <= 500000) return "gerente";
   return "socios";
 }
+
+/** IRPS mensal (art. 65-A CIRPS, Lei 11/2025): imposto no limite inferior por dependentes (0..4+) + coeficiente sobre o excesso. */
+export const IRPS_TABELA: { min: number; base: (number | null)[]; coef: number }[] = [
+  { min: 20250, base: [0, null, null, null, null], coef: 0.1 },
+  { min: 20750, base: [50, 0, null, null, null], coef: 0.1 },
+  { min: 21000, base: [75, 25, 0, null, null], coef: 0.1 },
+  { min: 21250, base: [100, 50, 25, 0, null], coef: 0.1 },
+  { min: 21750, base: [150, 100, 75, 50, 0], coef: 0.1 },
+  { min: 22250, base: [200, 150, 125, 100, 50], coef: 0.15 },
+  { min: 32750, base: [1775, 1725, 1700, 1675, 1625], coef: 0.2 },
+  { min: 60750, base: [7375, 7325, 7300, 7275, 7225], coef: 0.25 },
+  { min: 144750, base: [28375, 28325, 28300, 28275, 28225], coef: 0.32 },
+];
+export function irpsMensal(bruto: number, dependentes: number): number {
+  const d = Math.min(4, Math.max(0, Math.floor(dependentes)));
+  const row = [...IRPS_TABELA].reverse().find((r) => bruto >= r.min);
+  if (!row) return 0;
+  const base = row.base[d];
+  if (base === null || base === undefined) return 0;
+  return Math.round((base + (bruto - row.min) * row.coef) * 100) / 100;
+}
+
+/** 13.º mês: proporcional aos meses trabalhados no ano × percentagem definida pela gestão; sem descontos. */
+export function decimoTerceiro(base: number, hireDate: string, year: number, pct = 100): number {
+  const h = new Date(hireDate);
+  const meses = h.getUTCFullYear() < year ? 12 : h.getUTCFullYear() > year ? 0 : 12 - h.getUTCMonth();
+  return Math.round(base * (meses / 12) * (pct / 100) * 100) / 100;
+}
+
+export type MotivoRescisao = "economico" | "justa_causa_trabalhador" | "justa_causa_empregador" | "acordo" | "fim_prazo";
+/** Indemnização (Lei 13/2023): art. 141 económico 30/15/5 dias por ano completo conforme múltiplos do salário mínimo; art. 139 trabalhador com justa causa 45 dias/ano proporcional. */
+export function indemnizacao(base: number, salarioMinimo: number, anos: number, motivo: MotivoRescisao): number {
+  const dia = base / 30;
+  if (motivo === "economico") {
+    const m = base / salarioMinimo;
+    const dias = m <= 7 ? 30 : m <= 18 ? 15 : 5;
+    return Math.round(Math.floor(anos) * dias * dia * 100) / 100;
+  }
+  if (motivo === "justa_causa_trabalhador") return Math.round(anos * 45 * dia * 100) / 100;
+  return 0;
+}
+export function liquidacaoRescisao(i: { base: number; salarioMinimo: number; anos: number; motivo: MotivoRescisao; diasFeriasPorGozar: number; decimoProporcional: number; dividas: number }) {
+  const ind = indemnizacao(i.base, i.salarioMinimo, i.anos, i.motivo);
+  const ferias = Math.round((i.base / 30) * i.diasFeriasPorGozar * 100) / 100;
+  const bruto = ind + ferias + i.decimoProporcional;
+  return { indemnizacao: ind, ferias, decimo: i.decimoProporcional, dividas: i.dividas, total: Math.round((bruto - i.dividas) * 100) / 100 };
+}
