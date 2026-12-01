@@ -23,6 +23,7 @@ import { Route as AuthenticatedPedidosRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedProdutosRouteImport } from './routes/_authenticated/produtos'
 import { Route as AuthenticatedProjetosRouteImport } from './routes/_authenticated/projetos'
 import { Route as AuthenticatedRhRouteImport } from './routes/_authenticated/rh'
+import { Route as AuthenticatedTarefasRouteImport } from './routes/_authenticated/tarefas'
 import { Route as AuthenticatedUtilizadoresRouteImport } from './routes/_authenticated/utilizadores'
 import { Route as AuthenticatedVendasRouteImport } from './routes/_authenticated/vendas'
 import { Route as AuthenticatedWorkspaceRouteImport } from './routes/_authenticated/workspace'
@@ -97,6 +98,11 @@ const AuthenticatedRhRoute = AuthenticatedRhRouteImport.update({
   path: '/rh',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTarefasRoute = AuthenticatedTarefasRouteImport.update({
+  id: '/tarefas',
+  path: '/tarefas',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedUtilizadoresRoute =
   AuthenticatedUtilizadoresRouteImport.update({
     id: '/utilizadores',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/produtos': typeof AuthenticatedProdutosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/rh': typeof AuthenticatedRhRoute
+  '/tarefas': typeof AuthenticatedTarefasRoute
   '/utilizadores': typeof AuthenticatedUtilizadoresRoute
   '/vendas': typeof AuthenticatedVendasRoute
   '/workspace': typeof AuthenticatedWorkspaceRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/produtos': typeof AuthenticatedProdutosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/rh': typeof AuthenticatedRhRoute
+  '/tarefas': typeof AuthenticatedTarefasRoute
   '/utilizadores': typeof AuthenticatedUtilizadoresRoute
   '/vendas': typeof AuthenticatedVendasRoute
   '/workspace': typeof AuthenticatedWorkspaceRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/_authenticated/produtos': typeof AuthenticatedProdutosRoute
   '/_authenticated/projetos': typeof AuthenticatedProjetosRoute
   '/_authenticated/rh': typeof AuthenticatedRhRoute
+  '/_authenticated/tarefas': typeof AuthenticatedTarefasRoute
   '/_authenticated/utilizadores': typeof AuthenticatedUtilizadoresRoute
   '/_authenticated/vendas': typeof AuthenticatedVendasRoute
   '/_authenticated/workspace': typeof AuthenticatedWorkspaceRoute
@@ -186,6 +195,7 @@ export interface FileRouteTypes {
     | '/produtos'
     | '/projetos'
     | '/rh'
+    | '/tarefas'
     | '/utilizadores'
     | '/vendas'
     | '/workspace'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/produtos'
     | '/projetos'
     | '/rh'
+    | '/tarefas'
     | '/utilizadores'
     | '/vendas'
     | '/workspace'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/_authenticated/produtos'
     | '/_authenticated/projetos'
     | '/_authenticated/rh'
+    | '/_authenticated/tarefas'
     | '/_authenticated/utilizadores'
     | '/_authenticated/vendas'
     | '/_authenticated/workspace'
@@ -335,6 +347,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRhRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/tarefas': {
+      id: '/_authenticated/tarefas'
+      path: '/tarefas'
+      fullPath: '/tarefas'
+      preLoaderRoute: typeof AuthenticatedTarefasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/utilizadores': {
       id: '/_authenticated/utilizadores'
       path: '/utilizadores'
@@ -370,6 +389,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProdutosRoute: typeof AuthenticatedProdutosRoute
   AuthenticatedProjetosRoute: typeof AuthenticatedProjetosRoute
   AuthenticatedRhRoute: typeof AuthenticatedRhRoute
+  AuthenticatedTarefasRoute: typeof AuthenticatedTarefasRoute
   AuthenticatedUtilizadoresRoute: typeof AuthenticatedUtilizadoresRoute
   AuthenticatedVendasRoute: typeof AuthenticatedVendasRoute
   AuthenticatedWorkspaceRoute: typeof AuthenticatedWorkspaceRoute
@@ -386,6 +406,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProdutosRoute: AuthenticatedProdutosRoute,
   AuthenticatedProjetosRoute: AuthenticatedProjetosRoute,
   AuthenticatedRhRoute: AuthenticatedRhRoute,
+  AuthenticatedTarefasRoute: AuthenticatedTarefasRoute,
   AuthenticatedUtilizadoresRoute: AuthenticatedUtilizadoresRoute,
   AuthenticatedVendasRoute: AuthenticatedVendasRoute,
   AuthenticatedWorkspaceRoute: AuthenticatedWorkspaceRoute,

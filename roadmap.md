@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Fase 1: cabeçalho fixo, abas por área e cartões financeiros; preservar boas-vindas e login
+- [ ] Fase 1: sessão inativa após 30 minutos com aviso, limpeza segura e retorno ao login
+- [ ] Fase 1: sininho com pendências e notificações push Firebase, envio e receção verificados
 - [x] Seis perfis, vendas por autorização individual, sigilo societário, cargos e convites seguros
 - [x] Portal do colaborador, faltas com 48h e transição no dia 10, documentos, pedidos e férias mensais
 - [x] Rascunhos salariais, INSS e operações protegidas de assinatura/pagamento; emissão definitiva bloqueada sem IRPS validado
