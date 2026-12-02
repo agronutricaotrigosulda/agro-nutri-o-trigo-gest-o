@@ -176,6 +176,8 @@ export type Database = {
           id: string
           project_id: string | null
           proof_path: string
+          void_reason: string | null
+          voided_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -189,6 +191,8 @@ export type Database = {
           id?: string
           project_id?: string | null
           proof_path: string
+          void_reason?: string | null
+          voided_at?: string | null
         }
         Update: {
           amount?: number
@@ -201,6 +205,8 @@ export type Database = {
           id?: string
           project_id?: string | null
           proof_path?: string
+          void_reason?: string | null
+          voided_at?: string | null
         }
         Relationships: [
           {
@@ -672,44 +678,59 @@ export type Database = {
       }
       projects: {
         Row: {
+          active: boolean
           area: string | null
+          budget: number
           created_at: string
           description: string | null
+          end_date: string | null
           expenses: number
           id: string
           investment: number
           name: string
+          objective: string | null
           revenue: number
           sheet_range: string | null
+          start_date: string | null
           submitted_at: string
           submitted_by: string | null
           uses_company_resources: boolean
         }
         ComputedFields: never
         Insert: {
+          active?: boolean
           area?: string | null
+          budget?: number
           created_at?: string
           description?: string | null
+          end_date?: string | null
           expenses?: number
           id?: string
           investment?: number
           name: string
+          objective?: string | null
           revenue?: number
           sheet_range?: string | null
+          start_date?: string | null
           submitted_at?: string
           submitted_by?: string | null
           uses_company_resources?: boolean
         }
         Update: {
+          active?: boolean
           area?: string | null
+          budget?: number
           created_at?: string
           description?: string | null
+          end_date?: string | null
           expenses?: number
           id?: string
           investment?: number
           name?: string
+          objective?: string | null
           revenue?: number
           sheet_range?: string | null
+          start_date?: string | null
           submitted_at?: string
           submitted_by?: string | null
           uses_company_resources?: boolean
@@ -869,6 +890,7 @@ export type Database = {
           created_by: string | null
           description: string | null
           id: string
+          matter: string | null
           qualified_quorum: boolean
           status: string
           title: string
@@ -879,6 +901,7 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           id?: string
+          matter?: string | null
           qualified_quorum?: boolean
           status?: string
           title: string
@@ -888,6 +911,7 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           id?: string
+          matter?: string | null
           qualified_quorum?: boolean
           status?: string
           title?: string
@@ -1089,6 +1113,7 @@ export type Database = {
           due_date: string | null
           id: string
           postponed_reason: string | null
+          priority: string
           project_id: string | null
           scope: string
           title: string
@@ -1104,6 +1129,7 @@ export type Database = {
           due_date?: string | null
           id?: string
           postponed_reason?: string | null
+          priority?: string
           project_id?: string | null
           scope?: string
           title: string
@@ -1118,6 +1144,7 @@ export type Database = {
           due_date?: string | null
           id?: string
           postponed_reason?: string | null
+          priority?: string
           project_id?: string | null
           scope?: string
           title?: string
@@ -1255,7 +1282,18 @@ export type Database = {
         }
         Returns: string
       }
+      amend_cash_movement: {
+        Args: {
+          _amount: number
+          _category: string
+          _description: string
+          _id: string
+          _reason: string
+        }
+        Returns: undefined
+      }
       area_access: { Args: { _area: string; _id: string }; Returns: boolean }
+      can_manage_task: { Args: { _task: string }; Returns: boolean }
       can_sell: { Args: { _user_id: string }; Returns: boolean }
       cast_resolution_vote: {
         Args: { _id: string; _vote: string }
@@ -1275,6 +1313,20 @@ export type Database = {
       }
       decide_employee_request: {
         Args: { _id: string; _status: string }
+        Returns: undefined
+      }
+      delete_task: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      edit_task: {
+        Args: {
+          _due: string
+          _id: string
+          _priority: string
+          _reason: string
+          _title: string
+        }
         Returns: undefined
       }
       has_role: {
@@ -1320,6 +1372,10 @@ export type Database = {
         Returns: undefined
       }
       sync_project_totals: { Args: { _updates: Json }; Returns: undefined }
+      void_cash_movement: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role:

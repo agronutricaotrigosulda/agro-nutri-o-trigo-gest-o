@@ -18,3 +18,8 @@
 - [x] Vendas, preços, finanças, dívidas, governação, RH, projetos/tarefas
 - [x] Ligação ao Google Sheets e sincronização em lote de faturamento/saídas/lucro implementadas
 - [ ] E-mails com o domínio próprio da empresa — aguarda domínio
+
+## Fase 2 (Dez 2026)
+- [x] Portal do sócio (quota, investido, bónus, histórico de quotas), matéria das deliberações, capital social e deliberações pendentes no painel
+- [x] Correção/anulação de lançamentos com motivo; projectos com objeto, orçamento, período, ativo/inativo e bónus; tarefas com prioridade e edição/remoção com motivo
+- [ ] Aprovação parcial de pedidos de fundos e parametrização/aprovação societária de metas de reservas

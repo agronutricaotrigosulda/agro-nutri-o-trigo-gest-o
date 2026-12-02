@@ -13,6 +13,9 @@ import { NoAccess, PageTitle } from "@/components/page";
 import { useMe } from "@/lib/use-roles";
 import { deliberacao, nivelAprovacao } from "@/lib/rules";
 import { ShareholderForm } from "@/components/shareholder-form";
+import { PartnerPortal } from "@/components/partner-portal";
+
+const MATTERS = ["Empréstimo extraordinário","Garantia a terceiros","Despesa extra-orçamento","Projecto de alto risco","Abertura/fecho de estabelecimento","Distribuição de lucros","Alienação de bens essenciais","Divisão de quotas","Novo investidor","Afetação de reservas","Destituição sem justa causa","Uso de reserva fora do orçamento","Outra matéria (maioria simples)"];
 
 export const Route = createFileRoute("/_authenticated/governacao")({
   head: () => ({ meta: [{ property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },{ title: "Governação — Agro-Nutrição Trigo" }, { name: "description", content: "Sócios, deliberações e aprovações." }, { property: "og:title", content: "Governação — Agro-Nutrição Trigo" }, { property: "og:description", content: "Governação societária." }] }),
@@ -36,7 +39,7 @@ function Gov() {
     },
   });
   const [sh, setSh] = useState({ name: "", capital_pct: "", founder: false });
-  const [res, setRes] = useState({ title: "", description: "", qualified_quorum:true });
+  const [res, setRes] = useState({ title: "", description: "", qualified_quorum:true, matter:"" });
   const [apr, setApr] = useState({ title: "", amount: "" });
   if (me && !me.isSocio) return <NoAccess />;
   const shs = data?.sh ?? [];
@@ -57,6 +60,7 @@ function Gov() {
   return (
     <>
       <PageTitle title="Governação Societária" subtitle="Quórum qualificado de 70% do capital · veto dos Sócios Fundadores" />
+      <PartnerPortal shs={shs} userId={me?.user.id}/>
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader><CardTitle className="text-lg">Sócios ({totalCap}% do capital)</CardTitle></CardHeader>
@@ -111,15 +115,16 @@ function Gov() {
           <div className="flex flex-wrap gap-2">
             <Input placeholder="Título" value={res.title} onChange={(e) => setRes({ ...res, title: e.target.value })} className="max-w-xs" />
             <Input placeholder="Descrição" value={res.description} onChange={(e) => setRes({ ...res, description: e.target.value })} className="max-w-md" />
+            <select aria-label="Matéria da deliberação" className="rounded-md border bg-background p-2 text-sm" value={res.matter} onChange={e=>setRes({...res,matter:e.target.value,qualified_quorum:e.target.value!==MATTERS[MATTERS.length-1]})}><option value="">Matéria</option>{MATTERS.map(m=><option key={m}>{m}</option>)}</select>
             <label className="flex items-center gap-2 text-sm"><Switch checked={res.qualified_quorum} onCheckedChange={v=>setRes({...res,qualified_quorum:v})}/>Exige 70% do capital</label>
-            <Button onClick={async () => { if (!res.title) return; const {error}=await supabase.from("resolutions").insert(res);if(error)return toast.error(error.message);setRes({ title: "", description: "",qualified_quorum:true }); refresh(); }}>Abrir deliberação</Button>
+            <Button onClick={async () => { if (!res.title) return; const {error}=await supabase.from("resolutions").insert(res);if(error)return toast.error(error.message);setRes({ title: "", description: "",qualified_quorum:true, matter:"" }); refresh(); }}>Abrir deliberação</Button>
           </div>
           {(data?.res ?? []).map((r: any) => {
             const favor = (r.resolution_votes ?? []).filter((v: any) => v.vote === "favor").reduce((a: number, v: any) => a + Number(shs.find((s) => s.id === v.shareholder_id)?.capital_pct ?? 0), 0);
             return (
               <div key={r.id} className="rounded-lg border p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div><div className="font-semibold">{r.title}</div><div className="text-xs text-muted-foreground">{r.description}</div></div>
+                  <div><div className="font-semibold">{r.title}</div><div className="text-xs text-muted-foreground">{r.matter&&<strong>{r.matter} · </strong>}{r.qualified_quorum?"Quórum 70% · ":""}{r.description}</div></div>
                   <Badge className={r.status === "aprovada" ? "bg-success text-primary-foreground" : r.status === "rejeitada" ? "bg-destructive text-destructive-foreground" : "bg-warning text-foreground"}>{r.status} · {favor}% a favor</Badge>
                 </div>
                 {r.status === "aberta" && me?.isSocio && (

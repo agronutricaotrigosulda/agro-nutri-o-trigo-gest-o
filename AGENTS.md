@@ -19,3 +19,4 @@
 - Critical employee, payroll, payment and governance transitions use authenticated database functions and immutable audit events; why: enforce ownership, concurrency and duplicate prevention beyond the UI.
 - Workspace credentials stay in authenticated server functions, with partner-only access and transactional project-total updates; why: the central Google account is shared infrastructure, not an employee permission.
 - Payroll drafts preserve unknown tax as null and cannot be signed or paid until an officially validated calculation exists; why: missing tax data must never silently become a zero deduction.
+- Edits/removals of tasks and finance entries go through reason-required DB functions (edit_task, delete_task, amend_cash_movement, void_cash_movement) that write audit_events; finance entries are voided, never deleted; why: every correction must stay traceable.
