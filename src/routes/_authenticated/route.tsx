@@ -93,7 +93,7 @@ function Shell() {
             <NotificationBell/>
             <Link to="/painel" className="flex min-w-0 items-center gap-2 sm:gap-3">
               <img src={emblema.url} alt="" className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"/>
-              <div className="min-w-0"><p className="text-base font-semibold leading-tight text-primary sm:text-xl">Agro-Nutrição Trigo</p><p className="hidden text-xs text-muted-foreground sm:block">Gestão da Empresa</p></div>
+              <div className="min-w-0"><p className="text-xl font-bold leading-tight tracking-tight text-primary sm:text-3xl">Agro-Nutrição Trigo</p><p className="hidden text-xs text-muted-foreground sm:block">Gestão da Empresa</p></div>
             </Link>
           </div>
           <Popover><PopoverTrigger asChild>
