@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Monetary formatting stays in Money, with optional grouping-aware line breaks for compact metric cards; why: large amounts remain readable without duplicating currency formatting or shrinking the requested typography.
 - Authenticated area navigation uses a shared horizontal shell and separate project/task views; why: one selected area renders at a time without changing existing URLs or access rules.
 - Push registrations are server-only and scoped to the authenticated caller; why: device tokens must not be exposed or allow cross-account sends.
 - Inactivity checks share activity across tabs and clear private state before sign-out; why: sleeping tabs and browser history must not restore an expired session.

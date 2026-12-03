@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils";
 
 /** Valor em Meticais com a moeda "MZN" reduzida a 50% do número. */
-export function Money({ value, className }: { value: number | null | undefined; className?: string }) {
+export function Money({ value, className, wrap = false }: { value: number | null | undefined; className?: string; wrap?: boolean }) {
   const n = Number(value ?? 0);
   return (
     <span className={cn("tabular-nums whitespace-nowrap", className)}>
-      {n.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+      {wrap ? new Intl.NumberFormat("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).formatToParts(n).map((part, index) => <span key={index} className="contents">{part.type === "decimal" && <wbr/>}{part.value}{part.type === "group" && <wbr/>}</span>) : n.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
       <span className="ml-0.5 align-baseline text-[0.5em] font-semibold">MZN</span>
     </span>
   );
