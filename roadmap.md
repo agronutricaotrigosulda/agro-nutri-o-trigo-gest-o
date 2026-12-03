@@ -23,4 +23,5 @@
 - [x] Portal do sócio (quota, investido, bónus, histórico de quotas), matéria das deliberações, capital social e deliberações pendentes no painel
 - [x] Correção/anulação de lançamentos com motivo; projectos com objeto, orçamento, período, ativo/inativo e bónus; tarefas com prioridade e edição/remoção com motivo
 - [x] Ajustes visuais: nome "Agro-Nutrição Trigo" maior e em destaque no cabeçalho; cartões do Painel Executivo sempre em 2 colunas (telemóvel incluído), com "Lucro divisível" em largura total, letras ~20% maiores e mais espessas e cartões mais altos com mais espaçamento interno
+- [x] Moeda "MZN" em substituição de "MT" em todos os ecrãs, recibos e cabeçalhos de tabela, sempre a 50% do tamanho do número; cartões do painel com números maiores e mais destacados que os títulos
 - [ ] Aprovação parcial de pedidos de fundos e parametrização/aprovação societária de metas de reservas

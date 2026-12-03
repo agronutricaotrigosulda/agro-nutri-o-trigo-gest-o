@@ -38,7 +38,7 @@ function Produtos() {
       <PageTitle title="Preços e Produtos" subtitle="Só a direção altera preços de tabela e o teto de desconto" />
       <Card><CardContent className="overflow-x-auto pt-4">
         <Table>
-          <TableHeader><TableRow><TableHead>Produto</TableHead><TableHead>Categoria</TableHead><TableHead>Unid.</TableHead><TableHead>Retalho (MT)</TableHead><TableHead>Grosso (MT)</TableHead><TableHead>Desc. máx. %</TableHead><TableHead>Ativo</TableHead></TableRow></TableHeader>
+          <TableHeader><TableRow><TableHead>Produto</TableHead><TableHead>Categoria</TableHead><TableHead>Unid.</TableHead><TableHead>Retalho (MZN)</TableHead><TableHead>Grosso (MZN)</TableHead><TableHead>Desc. máx. %</TableHead><TableHead>Ativo</TableHead></TableRow></TableHeader>
           <TableBody>
             {rows.map((r) => (
               <TableRow key={r.id}>
