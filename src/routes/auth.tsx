@@ -22,10 +22,9 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
+  const [mode, setMode] = useState<"login" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
@@ -35,18 +34,11 @@ function AuthPage() {
       if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) {
-          if (error.message.toLowerCase().includes("invalid login")) throw new Error("E-mail ou senha incorretos. Se ainda não tem conta, clique em \"Primeiro registo da empresa\".");
+          if (error.message.toLowerCase().includes("invalid login")) throw new Error("E-mail ou senha incorretos. Funcionários devem entrar pelo convite enviado por e-mail.");
           if (error.message.toLowerCase().includes("not confirmed")) throw new Error("Confirme primeiro o seu e-mail através do link que lhe enviámos.");
           throw error;
         }
         navigate({ to: "/painel" });
-      } else if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email, password, options: { emailRedirectTo: `${window.location.origin}/painel`, data: { full_name: name } },
-        });
-        if (error) throw error;
-        toast.success("Verifique o seu e-mail para confirmar a conta.");
-        setMode("login");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
         if (error) throw error;
@@ -68,26 +60,21 @@ function AuthPage() {
             <img src={emblema.url} alt="" className="h-20 w-20" />
             <h1 className="text-3xl text-primary">Agro-Nutrição Trigo</h1>
             <p className="text-sm text-muted-foreground">
-              {mode === "login" ? "Entrar no sistema" : mode === "signup" ? "Criar conta da empresa" : "Recuperar senha"}
+              {mode === "login" ? "Entrar no sistema" : "Recuperar senha"}
             </p>
           </div>
           <form onSubmit={submit} className="space-y-3">
-            {mode === "signup" && (
-              <div className="space-y-1"><Label>Nome completo</Label><Input required value={name} onChange={(e) => setName(e.target.value)} /></div>
-            )}
             <div className="space-y-1"><Label>E-mail</Label><Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
             {mode !== "forgot" && (
               <div className="space-y-1"><Label>Senha</Label><Input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
             )}
             <Button className="w-full" disabled={busy}>
-              {mode === "login" ? "Entrar" : mode === "signup" ? "Criar conta" : "Enviar link"}
+              {mode === "login" ? "Entrar" : "Enviar link"}
             </Button>
           </form>
           <div className="flex flex-col gap-1 text-center text-sm">
             {mode !== "forgot" && <button className="text-primary underline-offset-4 hover:underline" onClick={() => setMode("forgot")}>Esqueci a senha</button>}
-            {mode === "login" ? (
-              <button className="text-muted-foreground hover:underline" onClick={() => setMode("signup")}>Primeiro registo da empresa</button>
-            ) : (
+            {mode !== "login" && (
               <button className="text-muted-foreground hover:underline" onClick={() => setMode("login")}>Voltar a entrar</button>
             )}
           </div>
